@@ -1,0 +1,1 @@
+ALTER TABLE public.prospect_records ADD COLUMN IF NOT EXISTS owner text;

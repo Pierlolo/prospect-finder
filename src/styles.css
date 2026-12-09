@@ -1,0 +1,165 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Prospect Finder — design system "noir premium".
+ * Toutes les couleurs sont en oklch et exposées comme tokens sémantiques.
+ */
+
+@theme inline {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-status-none: var(--status-none);
+  --color-status-instagram: var(--status-instagram);
+  --color-status-facebook: var(--status-facebook);
+  --color-status-tiktok: var(--status-tiktok);
+  --color-status-linktree: var(--status-linktree);
+  --color-status-whatsapp: var(--status-whatsapp);
+  --color-section-interested: var(--section-interested);
+  --color-section-interested-dim: var(--section-interested-dim);
+  --color-section-clients: var(--section-clients);
+  --color-section-clients-dim: var(--section-clients-dim);
+  --color-section-done: var(--section-done);
+  --color-section-done-dim: var(--section-done-dim);
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.13 0.005 260);
+  --foreground: oklch(0.97 0.004 260);
+  --surface: oklch(0.18 0.006 260);
+  --surface-strong: oklch(0.22 0.008 260);
+  --card: oklch(0.175 0.006 260);
+  --card-foreground: oklch(0.97 0.004 260);
+  --popover: oklch(0.18 0.006 260);
+  --popover-foreground: oklch(0.97 0.004 260);
+  --primary: oklch(0.84 0.14 92);
+  --primary-foreground: oklch(0.16 0.01 90);
+  --secondary: oklch(0.24 0.008 260);
+  --secondary-foreground: oklch(0.95 0.004 260);
+  --muted: oklch(0.22 0.007 260);
+  --muted-foreground: oklch(0.68 0.012 260);
+  --accent: oklch(0.27 0.01 260);
+  --accent-foreground: oklch(0.97 0.004 260);
+  --destructive: oklch(0.6 0.2 22);
+  --destructive-foreground: oklch(0.98 0.004 260);
+  --border: oklch(0.28 0.008 260);
+  --input: oklch(0.24 0.008 260);
+  --ring: oklch(0.84 0.14 92);
+  --gold: oklch(0.84 0.14 92);
+  --gold-soft: oklch(0.68 0.1 92);
+  --status-none: oklch(0.72 0.16 250);
+  --status-instagram: oklch(0.68 0.19 350);
+  --status-facebook: oklch(0.66 0.16 255);
+  --status-tiktok: oklch(0.75 0.13 190);
+  --status-linktree: oklch(0.74 0.16 150);
+  --status-whatsapp: oklch(0.76 0.15 150);
+  --section-interested: oklch(0.7 0.15 150);
+  --section-interested-dim: oklch(0.55 0.12 150);
+  --section-clients: oklch(0.65 0.15 255);
+  --section-clients-dim: oklch(0.55 0.12 255);
+  --section-done: oklch(0.65 0.15 300);
+  --section-done-dim: oklch(0.55 0.12 300);
+  --gradient-gold: linear-gradient(135deg, var(--gold), var(--gold-soft));
+  --gradient-shell: radial-gradient(
+    120% 60% at 50% 0%,
+    oklch(0.24 0.02 92 / 35%),
+    transparent 70%
+  );
+  --shadow-premium: 0 18px 40px -18px oklch(0 0 0 / 80%);
+  --shadow-gold: 0 12px 30px -12px oklch(0.84 0.14 92 / 45%);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    background-image: var(--gradient-shell);
+    background-repeat: no-repeat;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-premium);
+}
+
+@utility btn-gold {
+  background-image: var(--gradient-gold);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-gold);
+}
+
+@utility safe-bottom {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes pf-counter-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
