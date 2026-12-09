@@ -1,4 +1,4 @@
-import { sessionSecret } from "@/lib/session-secret";
+import { gateDisabled, sessionSecret } from "@/lib/session-secret";
 import { createServerFn } from "@tanstack/react-start";
 import { useSession } from "@tanstack/react-start/server";
 import { z } from "zod";
@@ -16,6 +16,7 @@ function sessionConfig() {
 
 /** Espace de travail vérifié côté serveur (cookie chiffré). */
 async function assertUnlocked(): Promise<"main" | "arial"> {
+  if (gateDisabled()) return "main";
   const session = await useSession<GateSession>(sessionConfig());
   if (!session.data.unlocked) throw new Error("Unauthorized");
   return session.data.workspace === "arial" ? "arial" : "main";

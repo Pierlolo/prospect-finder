@@ -1,4 +1,4 @@
-import { sessionSecret } from "@/lib/session-secret";
+import { gateDisabled, sessionSecret } from "@/lib/session-secret";
 import { createServerFn } from "@tanstack/react-start";
 import { useSession } from "@tanstack/react-start/server";
 import { z } from "zod";
@@ -15,6 +15,7 @@ function sessionConfig() {
 }
 
 async function assertUnlocked() {
+  if (gateDisabled()) return;
   const session = await useSession<GateSession>(sessionConfig());
   if (!session.data.unlocked) throw new Error("Unauthorized");
 }

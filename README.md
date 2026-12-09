@@ -31,7 +31,7 @@ bun run dev                 # or npm run dev
 
 Apply the SQL files in `supabase/migrations/` to your own Supabase project first.
 
-`SESSION_SECRET` is required (32+ random characters). The app refuses to start sessions without it.
+**Access gate:** if `SITE_PASSWORD` (and `SITE_PASSWORD_ARIAL`) are left empty, the app is open with no login, which is fine for local use. Set a password before putting it on a public URL; then `SESSION_SECRET` (32+ random characters) is required.
 
 ## Notes
 

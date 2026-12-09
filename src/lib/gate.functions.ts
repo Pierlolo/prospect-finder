@@ -1,4 +1,4 @@
-import { sessionSecret } from "@/lib/session-secret";
+import { gateDisabled, sessionSecret } from "@/lib/session-secret";
 import { createServerFn } from "@tanstack/react-start";
 import { useSession } from "@tanstack/react-start/server";
 import { createHash, timingSafeEqual } from "node:crypto";
@@ -24,6 +24,7 @@ function matches(input: string, expected: string): boolean {
 
 export const getGateStatus = createServerFn({ method: "GET" }).handler(
   async (): Promise<{ unlocked: boolean; workspace: Workspace }> => {
+    if (gateDisabled()) return { unlocked: true, workspace: "main" };
     const session = await useSession<GateSession>(sessionConfig());
     return {
       unlocked: !!session.data.unlocked,

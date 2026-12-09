@@ -6,3 +6,8 @@ export function sessionSecret(): string {
   }
   return secret;
 }
+
+/** The password gate is off when no site password is configured (open access, e.g. local use). */
+export function gateDisabled(): boolean {
+  return !process.env["SITE_PASSWORD"] && !process.env["SITE_PASSWORD_ARIAL"];
+}
