@@ -33,6 +33,10 @@ Apply the SQL files in `supabase/migrations/` to your own Supabase project first
 
 **Access gate:** if `SITE_PASSWORD` (and `SITE_PASSWORD_ARIAL`) are left empty, the app is open with no login, which is fine for local use. Set a password before putting it on a public URL; then `SESSION_SECRET` (32+ random characters) is required.
 
+## Overpass (OpenStreetMap) servers
+
+Searches use public Overpass servers, which are shared, rate-limited and sometimes down or ban heavy users. Several mirrors are tried automatically. For reliable use, run your own instance and set `OVERPASS_URL` (comma-separated list, tried first).
+
 ## Notes
 
 Prospect data comes from public OpenStreetMap listings. Respect local rules on commercial prospecting (GDPR, opt-out, etc.) when contacting businesses.

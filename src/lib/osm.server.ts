@@ -17,7 +17,20 @@ import { cityVariants } from "./geocode.server";
 import { findEmailForSite, mapLimit } from "./email-finder.server";
 
 const UA = "ProspectFinder/1.0 (outil de prospection locale)";
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+/**
+ * Overpass servers, tried in order. Set OVERPASS_URL (comma-separated) to use your own
+ * instance first. Public servers are shared and can ban or throttle heavy users.
+ */
+const OVERPASS = [
+  ...(process.env["OVERPASS_URL"] ?? "")
+    .split(",")
+    .map((u) => u.trim())
+    .filter(Boolean),
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass-api.de/api/interpreter",
+  "https://z.overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+];
 
 type Tags = Record<string, string>;
 type OsmEl = { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Tags };
@@ -96,7 +109,12 @@ async function overpass(query: string): Promise<OsmEl[]> {
         lastErr = `HTTP ${res.status}`;
         continue;
       }
-      return ((await res.json()) as { elements?: OsmEl[] }).elements ?? [];
+      const text = await res.text();
+      if (!text.trimStart().startsWith("{")) {
+        lastErr = "réponse invalide (serveur surchargé ou indisponible)";
+        continue;
+      }
+      return (JSON.parse(text) as { elements?: OsmEl[] }).elements ?? [];
     } catch (e) {
       lastErr = e instanceof Error ? e.message : "erreur";
     }
